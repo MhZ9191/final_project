@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <th:block th:insert="fragments/fragment :: google-font"></th:block>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header th:replace="fragments/fragment :: header"></header>
+    <main>
+      <section class="mid-sec">
+        <div class="mid-div-credit mid-show" th:if="${skate != null}">
+
+          <div>
+            <h1 th:text="${skate.name}"></h1>
+          </div>
+          <div>
+              <div>
+                <span th:text="${skate.description}"></span>
+              </div>
+              <div class="show-flex">
+                <div>
+                  <span th:text="|Price: ${skate.price}$|"></span>
+                </div>
+                <div>
+                  <span th:text="'Brand: '+${skate.getBrand().getName}"></span>
+                </div>
+              </div>
+              <div class="show-extra">
+                <h4>Caratteristiche Speciali</h4>
+                <div
+                th:each="extra : ${skate.getExtras()}"
+                th:text="${extra.name}"
+                ></div>
+              </div>
+            </ul>
+          </div>
+
+        </div>
+        <div th:unless="${skate!=null}">Not Found</div>
+      </section>
+    </main>
+  </body>
+</html>

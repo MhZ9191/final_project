@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.thymelef.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <th:block th:insert="fragments/fragment :: google-font"></th:block>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header th:replace="fragments/fragment :: header"></header>
+    <main>
+      <section class="mid-sec">
+        <div class="mid-div-credit">
+          <fieldset class="field-credit">
+            <legend th:if="${edit}">UPDATE BOARD</legend>
+            <legend th:unless="${edit}">ADD NEW BOARD</legend>
+            <form
+              th:action="${edit} ? @{/{id}/edit(id=${skate.id})} : @{/create}"
+              method="post"
+              th:object="${skate}"
+            >
+              <div class="field-name input-name">
+                <label for="skate-name">NAME</label>
+                <input
+                  type="text"
+                  id="skate-name"
+                  th:field="*{name}"
+                  th:errorClass="invalid"
+                />
+              </div>
+              <div th:if="${#fields.hasErrors('name')}">
+                <ul>
+                  <li
+                    class="li-err"
+                    th:each="error : ${#fields.errors('name')}"
+                    th:text="${error}"
+                  ></li>
+                </ul>
+              </div>
+              <div class="field-name field-flex">
+                <div>
+                  <label for="skate-brand">BRAND</label>
+                  <select th:field="*{brand}">
+                    <option
+                      th:each="brand : ${brands}"
+                      th:text="${brand.name}"
+                      th:value="${brand.id}"
+                    ></option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="skate-price">PRICE</label>
+                  <input
+                    type="number"
+                    th:field="*{price}"
+                    min="0"
+                    step="0.01"
+                  />
+                </div>
+                <div>
+                  <label for="skate-width">WIDTH</label>
+                  <input
+                    type="number"
+                    th:field="*{width}"
+                    min="0"
+                    step="0.01"
+                  />
+                </div>
+              </div>
+
+              <div class="field-name field-text">
+                <label for="skate-desc">DESCRIPTION</label>
+                <textarea id="skate-desc" th:field="*{description}"></textarea>
+              </div>
+
+              <div>
+                <div th:each="extra : ${extras}">
+                  <input
+                    type="checkbox"
+                    th:id="|extra-${extra.id}|"
+                    th:value="${extra.id}"
+                    th:field="*{extras}"
+                  />
+                  <label
+                    class="solo-hov"
+                    th:for="|extra-${extra.id}|"
+                    th:text="${extra.name}"
+                  ></label>
+                </div>
+              </div>
+              <div class="btn-send">
+                <input type="submit" value="SEND" />
+              </div>
+            </form>
+          </fieldset>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

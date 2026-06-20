@@ -1,0 +1,302 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(34, 4, 117);
+  font-family: "Eater", serif;
+  font-weight: 400;
+  font-style: normal;
+  word-spacing: 5px;
+}
+
+/* HEADER */
+
+.top-sec {
+  padding: 0 20px;
+  background-color: rgb(51, 50, 50);
+  color: white;
+  background: linear-gradient(
+    45deg,
+    /* #ff6b6b,
+    #feca57,
+    #48dbfb,
+    #1dd1a1,
+    #5f27cd */ black,
+    rgb(117, 1, 250),
+    rgb(12, 139, 12),
+    rgb(46, 0, 250)
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+.top-div {
+  font-size: 22px;
+  letter-spacing: 2px;
+  padding: 30px 0;
+  width: 70vw;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.div-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 35px;
+  align-items: center;
+}
+
+.div-header div > a {
+  display: inline-block;
+  transition: all 0.5s ease;
+}
+
+.div-header div > a:hover {
+  color: red;
+  transform: scale(1.1);
+}
+
+/* FINE HEADER */
+
+.mid-sec {
+  padding: 20px;
+}
+
+.mid-div {
+  width: 70vw;
+  margin: 0 auto;
+}
+
+.mid-div table {
+  margin: 0 auto;
+}
+
+.mid-div th {
+  font-size: 20px;
+  color: white;
+}
+
+.mid-div td {
+  color: rgb(165, 160, 160);
+  font-size: 18px;
+  padding: 30px;
+  border-bottom: 2px black solid;
+}
+
+.mid-div td:nth-child(2) {
+  text-align: center;
+}
+
+.show {
+  color: rgb(16, 185, 252);
+}
+
+.edit {
+  color: yellow;
+}
+
+.btn-del {
+  padding: 4px;
+  background-color: red;
+  outline: none;
+  border: 2px black solid;
+  border-radius: 8px;
+}
+
+.btn-del:hover {
+  background-color: rgb(170, 0, 0);
+  cursor: pointer;
+}
+
+.btn-add a {
+  display: inline-block;
+  color: black;
+  font-weight: bold;
+  font-size: 22px;
+  border: 1px red solid;
+  padding: 20px 30px;
+  border-radius: 16px;
+  background: linear-gradient(
+    45deg,
+    #ff6b6b,
+    #feca57,
+    #48dbfb,
+    #1dd1a1,
+    #5f27cd
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+  transition: all 0.5s ease;
+}
+
+.btn-add a:hover {
+  transform: scale(1.1);
+}
+
+.btn-add {
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* FINE INDEX */
+
+/* INIZIO CRE-DIT */
+
+.mid-div-credit {
+  width: 50vw;
+  margin: 0 auto;
+}
+
+.mid-div-credit input {
+  padding: 5px;
+  color: blue;
+  font-size: 14px;
+  outline: none;
+  font-family: "Eater", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.mid-div-credit select,
+.mid-div-credit textarea {
+  font-family: "Eater", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 14px;
+}
+
+.field-credit {
+  padding: 30px;
+  color: white;
+  border: 2px rgb(56, 203, 248) solid;
+}
+
+.field-credit legend {
+  font-size: 32px;
+  letter-spacing: 4px;
+  margin-left: 30px;
+  word-spacing: 5px;
+}
+
+.field-name {
+  padding: 10px 0;
+}
+
+.field-name label {
+  margin-right: 10px;
+}
+
+.field-name label:hover {
+  cursor: pointer;
+}
+
+.field-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-text {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+
+.field-text textarea {
+  color: blue;
+  padding: 5px;
+  outline: none;
+}
+
+.input-name input {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.solo-hov {
+  margin-left: 10px;
+}
+
+.solo-hov:hover {
+  cursor: pointer;
+}
+
+.btn-send {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.btn-send input {
+  color: black;
+  font-weight: bold;
+  font-size: 22px;
+  border: 1px red solid;
+  padding: 20px 30px;
+  border-radius: 16px;
+  background: linear-gradient(
+    45deg,
+    #ff6b6b,
+    #feca57,
+    #48dbfb,
+    #1dd1a1,
+    #5f27cd
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+}
+
+.btn-send input:hover {
+  cursor: pointer;
+}
+
+.li-err {
+  padding: 0 0 10px 0;
+  color: red;
+  list-style: none;
+}
+
+/* FINE CRE-DIT */
+
+/* SHOW */
+
+.mid-show {
+  color: rgb(202, 207, 211);
+}
+
+.show-flex {
+  font-size: 24px;
+  padding: 40px 0;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+}
+
+.show-extra h4 {
+  font-size: 32px;
+}
+
+.show-extra div {
+  padding: 10px 0;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

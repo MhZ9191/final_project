@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <th:block th:fragment="google-font">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eater&display=swap" rel="stylesheet">
+    </th:block>
+  </head>
+  <body>
+    <header th:fragment="header">
+      <section class="top-sec">
+        <div class="top-div">
+          <div class="div-header">
+            <div>
+              <a class="test" href="/">HOME</a>
+            </div>
+            <div>
+              <a href="/brand">BRANDS</a>
+            </div>
+            <div>
+              <a href="/extra">CARATTERISTICHE EXTRA</a>
+            </div>
+          </div>
+          <div class="div-header">
+            <div>
+              <span>Username: </span><span sec:authentication="name"></span>
+            </div>
+            <div>
+              <span>Role: </span
+              ><span sec:authentication="principal.authorities"></span>
+            </div>
+            <div>
+              <a href="/logout">LOGOUT</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+  </body>
+</html>

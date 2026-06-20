@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <th:block th:insert="fragments/fragment :: google-font"></th:block>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header th:replace="fragments/fragment :: header"></header>
+    <main>
+      <section class="mid-sec">
+        <div class="mid-div-credit mid-show">
+          <h1 th:text="${brand.name}"></h1>
+          <span th:text="${brand.description}"></span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
